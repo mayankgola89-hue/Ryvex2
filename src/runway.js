@@ -964,6 +964,9 @@ class RunwaySection extends HTMLElement {
         { threshold: 0, rootMargin: '0px 0px -22% 0px' },
       );
       this._revealObs.observe(this);
+      this._revealFallback = window.setTimeout(() => {
+        if (!this._disposed) this.classList.add('is-revealed');
+      }, 350);
     }
 
     // Visibility observer for render loop & autoplay
@@ -1008,6 +1011,7 @@ class RunwaySection extends HTMLElement {
     clearTimeout(this._autoTimer);
     clearTimeout(this._lbTimer);
     clearTimeout(this._resizeTimer);
+    clearTimeout(this._revealFallback);
     if (this._revealObs) this._revealObs.disconnect();
     if (this._visObs) this._visObs.disconnect();
     if (this._stageObs) this._stageObs.disconnect();
